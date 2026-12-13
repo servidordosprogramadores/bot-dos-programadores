@@ -79,6 +79,7 @@ async function createTicket(interaction) {
   const CEO_ROLE_ID = process.env.CEO_ROLE_ID;
   const ADMINISTRADOR_ROLE_ID = process.env.ADMINISTRADOR_ROLE_ID;
   const SUPORTE_ROLE_ID = process.env.SUPORTE_ROLE_ID;
+  const MOD_ROLE_ID = process.env.MOD_ROLE_ID;
 
   // Verificar se o usuário já possui um ticket aberto na categoria
   const existingChannel = guild.channels.cache.find(
@@ -125,7 +126,7 @@ async function createTicket(interaction) {
   const isPartnership = values[0] === "ticket_partnership";
   const rolesToAdd = isPartnership
     ? [CEO_ROLE_ID]
-    : [CEO_ROLE_ID, ADMINISTRADOR_ROLE_ID, SUPORTE_ROLE_ID];
+    : [CEO_ROLE_ID, ADMINISTRADOR_ROLE_ID, SUPORTE_ROLE_ID, MOD_ROLE_ID];
   rolesToAdd.forEach((roleId) => {
     if (roleId) {
       permissionOverwrites.push({
@@ -199,8 +200,9 @@ async function closeTicket(interaction) {
   const CEO_ROLE_ID = process.env.CEO_ROLE_ID;
   const ADMINISTRADOR_ROLE_ID = process.env.ADMINISTRADOR_ROLE_ID;
   const SUPORTE_ROLE_ID = process.env.SUPORTE_ROLE_ID;
+  const MOD_ROLE_ID = process.env.MOD_ROLE_ID;
 
-  const allowedRoles = [CEO_ROLE_ID, ADMINISTRADOR_ROLE_ID, SUPORTE_ROLE_ID].filter(Boolean);
+  const allowedRoles = [CEO_ROLE_ID, ADMINISTRADOR_ROLE_ID, SUPORTE_ROLE_ID, MOD_ROLE_ID].filter(Boolean);
 
   const hasPermission = member.roles.cache.some((role) =>
     allowedRoles.includes(role.id)
